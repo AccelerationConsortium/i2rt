@@ -4,6 +4,7 @@ from typing import List, Optional
 
 import can
 
+from i2rt.motor_drivers.can_backend import open_can_bus
 from i2rt.motor_drivers.utils import ReceiveMode
 
 
@@ -18,7 +19,7 @@ class CanInterface:
         use_buffered_reader: bool = False,
     ):
         self.channel = channel
-        self.bus = can.interface.Bus(bustype=bustype, channel=channel, bitrate=bitrate)
+        self.bus = open_can_bus(channel=channel, bustype=bustype, bitrate=bitrate)
         self.busstate = self.bus.state
         self.name = name
         self.receive_mode = receive_mode
